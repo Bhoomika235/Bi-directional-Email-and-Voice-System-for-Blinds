@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Help — VoiceMail</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">VoiceMail</div>
+        <nav class="nav">
+          <button class="btn" onclick="location.href='index.html'">Home</button>
+          <button class="btn" onclick="location.href='settings.html'">Settings</button>
+        </nav>
+      </aside>
+
+      <main class="main" tabindex="0">
+        <div class="header">
+          <div class="h1">Help & Commands</div>
+          <div class="controls">
+            <button id="nav-mic" class="mic small">🎙️ Nav</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="label">Common voice commands</div>
+          <div class="list" style="margin-top:10px">
+            <div class="list-item"><div>Open Inbox</div><div class="meta">Say “Open inbox”</div></div>
+            <div class="list-item"><div>Compose Email</div><div class="meta">Say “Compose” or “New mail”</div></div>
+            <div class="list-item"><div>Send Email</div><div class="meta">While composing, say “Send email”</div></div>
+            <div class="list-item"><div>Read latest</div><div class="meta">Say “Read latest”</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="label">Accessibility tips</div>
+          <div class="small-muted">Use the voice buttons. Speak clearly. Use short commands.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script> speak("Help page. To hear commands press the voice command button."); </script>
+</body>
+</html>

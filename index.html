@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>VoiceMail — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app" role="application" aria-label="Voice email dashboard">
+      <aside class="sidebar" aria-label="Navigation">
+        <div class="brand">VoiceMail</div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="btn active" onclick="location.href='index.html'">Home</button>
+          <button class="btn" onclick="location.href='inbox.html'">Inbox</button>
+          <button class="btn" onclick="location.href='compose.html'">Compose</button>
+          <button class="btn" onclick="location.href='settings.html'">Settings</button>
+          <button class="btn" onclick="location.href='help.html'">Help</button>
+          <button class="btn" onclick="location.href='login.html'">Login</button>
+          <button class="btn" onclick="location.href='signup.html'">Signup</button>
+          <button class="btn" onclick="location.href='logout.html'">Logout</button>
+        </nav>
+        <div class="footer">Accessible | Voice-only navigation</div>
+      </aside>
+
+      <main class="main" id="main" tabindex="0">
+        <div class="header">
+          <div>
+            <div class="h1">Welcome to VoiceMail</div>
+            <div class="small-muted">Your bi-directional voice & email system for blind users.</div>
+          </div>
+          <div class="controls">
+            <button id="global-mic" class="mic small" aria-label="Open voice command">🎙️ Voice Command</button>
+            <button class="mic small" onclick="readTopInbox(3)" aria-label="Read latest messages">🔊 Read recent</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="large-text">Quick actions</div>
+          <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn big-action" onclick="location.href='inbox.html'">Open Inbox</button>
+            <button class="btn big-action" onclick="location.href='compose.html'">Compose Email</button>
+            <button class="btn big-action" onclick="location.href='settings.html'">Open Settings</button>
+          </div>
+          <div class="accessible-note">Tip: Press the "Voice Command" button and say "Inbox", "Compose", "Settings", or "Help".</div>
+        </section>
+
+        <section class="card">
+          <div class="large-text">Accessibility</div>
+          <div class="small-muted" style="margin-top:8px">
+            Every page uses large actionable buttons and spoken feedback. No typing required.
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="large-text">Status</div>
+          <div class="small-muted" id="statusArea" style="margin-top:8px">Initializing voice engine...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const status = document.getElementById('statusArea');
+      if(window.speechSynthesis && window.SpeechRecognition || window.webkitSpeechRecognition){
+        status.textContent = "Voice engine ready. Press the microphone button and speak commands.";
+        speak("Welcome to Voice Mail. Press the voice command button and say a command, for example go to inbox or compose.");
+      } else {
+        status.textContent = "Your browser may not support speech recognition. Use Chrome or Edge on desktop.";
+      }
+    });
+  </script>
+</body>
+</html>

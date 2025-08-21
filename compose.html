@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Compose — VoiceMail</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">VoiceMail</div>
+        <nav class="nav">
+          <button class="btn" onclick="location.href='index.html'">Home</button>
+          <button class="btn" onclick="location.href='inbox.html'">Inbox</button>
+          <button class="btn" onclick="location.href='settings.html'">Settings</button>
+        </nav>
+      </aside>
+
+      <main class="main" tabindex="0">
+        <div class="header">
+          <div class="h1">Compose</div>
+          <div class="controls">
+            <button id="compose-mic" class="mic small">🎙️ Compose Voice</button>
+            <button class="mic small" onclick="startListening('nav')">🎙️ Nav</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="label">To</div>
+          <div id="toField" class="input-like" aria-label="To address" tabindex="0">(Say "To ...")</div>
+        </section>
+
+        <section class="card">
+          <div class="label">Subject</div>
+          <div id="subjectField" class="input-like" aria-label="Subject" tabindex="0">(Say "Subject is ...")</div>
+        </section>
+
+        <section class="card">
+          <div class="label">Body</div>
+          <div id="bodyField" class="input-like" aria-label="Body" tabindex="0">(Say "Body is ...")</div>
+        </section>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <button class="send" onclick="sendEmail()">Send Email</button>
+          <button class="btn" onclick="clearCompose()">Clear</button>
+        </div>
+        <div class="small-muted" style="margin-top:12px">
+          Use the Compose Voice button and say: "To...", "Subject is...", "Body is...", then "Send email".
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // ====== SPEECH RECOGNITION SETUP ======
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+
+    // Attach compose mic button
+    document.getElementById("compose-mic").onclick = () => {
+      recognition.start();
+      speak("Listening for compose input. Say To, Subject is, or Body is.");
+    };
+
+    // Handle recognition result
+    recognition.onresult = function(event) {
+      let transcript = event.results[0][0].transcript.toLowerCase();
+      console.log("Heard:", transcript);
+      handleComposeVoice(transcript);
+    };
+
+    recognition.onerror = function(event) {
+      console.error("Speech recognition error:", event.error);
+      speak("Sorry, I could not hear properly. Please try again.");
+    };
+
+    // ====== SPEAK FUNCTION ======
+    function speak(text, callback) {
+      const utter = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utter);
+      if (callback) utter.onend = callback;
+    }
+
+    // ====== COMPOSE PAGE VOICE HANDLER ======
+    window.handleComposeVoice = function(lower){
+  // To field
+  if(lower.includes("to ") || lower.startsWith("send to") || lower.includes("recipient") || lower.includes("address")){
+    const to = lower.replace(/.*(to|send to|recipient|address)\s+/,'')
+                    .replace(/ at /g,'@')
+                    .replace(/ dot /g,'.');
+    document.getElementById('toField').textContent = to;
+    speak("Recipient recorded as " + to);
+
+  // Subject field
+  } else if(lower.includes("subject")){
+    const s = lower.replace(/.*subject( is|:)?\s*/,'');
+    document.getElementById('subjectField').textContent = s;
+    speak("Subject recorded as " + s);
+
+  // Body field
+  } else if(lower.includes("body") || lower.includes("message")){
+    const b = lower.replace(/.*(body|message)( is|:)?\s*/,'');
+    document.getElementById('bodyField').textContent = b;
+    speak("Body recorded.");
+
+  // Send email
+  } else if(lower.includes("send")){
+    sendEmail();
+
+  // Clear fields
+  } else if(lower.includes("clear") || lower.includes("reset")){
+    clearCompose();
+
+  // Help prompt
+  } else {
+    speak("I heard " + lower + ". To fill fields, say To, Subject, Body, or Send email.");
+  }
+};
+
+
+    // ====== SEND EMAIL ======
+    function sendEmail(){
+      const to = document.getElementById('toField').textContent.trim();
+      const subj = document.getElementById('subjectField').textContent.trim();
+      const body = document.getElementById('bodyField').textContent.trim();
+      if(!to || to.startsWith('(')){
+        speak("Please specify recipient by saying To followed by the address.");
+        return;
+      }
+      const msg = {to, subject: subj || '(no subject)', body: body || '(no body)', date: new Date().toISOString()};
+      addToInbox(msg); // simulate sending -> goes to inbox
+      speak("Email sent. Returning to inbox.", ()=> location.href='inbox.html');
+    }
+
+    // ====== CLEAR FIELDS ======
+    function clearCompose(){
+      document.getElementById('toField').textContent = '(Say "To ...")';
+      document.getElementById('subjectField').textContent = '(Say "Subject is ...")';
+      document.getElementById('bodyField').textContent = '(Say "Body is ...")';
+      speak("Compose fields cleared.");
+    }
+  </script>
+</body>
+</html>

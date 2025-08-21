@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Inbox — VoiceMail</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">VoiceMail</div>
+        <nav class="nav">
+          <button class="btn" onclick="location.href='index.html'">Home</button>
+          <button class="btn" onclick="location.href='compose.html'">Compose</button>
+          <button class="btn" onclick="location.href='settings.html'">Settings</button>
+        </nav>
+      </aside>
+
+      <main class="main" tabindex="0">
+        <div class="header">
+          <div class="h1">Inbox</div>
+          <div class="controls">
+            <button class="mic small" onclick="startListening('nav')">🎙️ Nav</button>
+            <button class="mic small" onclick="readTopInbox(5)">🔊 Read all</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="label">Messages</div>
+          <div id="messages" class="list" style="margin-top:10px"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function renderInbox(){
+      const arr = loadInbox();
+      const el = document.getElementById('messages');
+      el.innerHTML = '';
+      if(!arr.length){
+        el.innerHTML = `<div class="small-muted">No messages.</div>`;
+        return;
+      }
+      arr.forEach((m, idx) => {
+        const it = document.createElement('div');
+        it.className = 'list-item';
+        it.innerHTML = `<div><div><strong>To:</strong> ${escapeHtml(m.to)}</div>
+                        <div class="meta"><strong>Subject:</strong> ${escapeHtml(m.subject)}</div></div>
+                        <div><button class="btn" onclick="readMessage(${idx})">🔊 Read</button></div>`;
+        el.appendChild(it);
+      });
+    }
+    function readMessage(idx){
+      const arr = loadInbox();
+      const m = arr[idx];
+      if(!m) { speak("Message not found."); return; }
+      speak(`Message ${idx+1}. To ${m.to}. Subject ${m.subject}. Body ${m.body}.`);
+    }
+    function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, (c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    document.addEventListener('DOMContentLoaded', renderInbox);
+  </script>
+</body>
+</html>

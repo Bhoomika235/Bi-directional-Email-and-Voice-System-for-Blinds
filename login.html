@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Login — VoiceMail</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">VoiceMail</div>
+        <nav class="nav">
+          <button class="btn" onclick="location.href='index.html'">Home</button>
+          <button class="btn" onclick="location.href='signup.html'">Signup</button>
+          <button class="btn" onclick="location.href='help.html'">Help</button>
+        </nav>
+      </aside>
+
+      <main class="main" tabindex="0">
+        <div class="header">
+          <div class="h1">Login</div>
+          <div class="controls">
+            <button id="nav-mic" class="mic small">🎙️ Nav</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="label">Login by voice</div>
+          <div class="small-muted">Say: "Login as [your name]" or "Sign in as [your name]"</div>
+          <div style="margin-top:12px">
+            <button class="mic" id="global-mic">🎙️ Start voice login</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="small-muted">Demo mode: say "Login as test user" to simulate a login.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Simple handler: if user says "login as X" we simulate success and go to index
+    if(VOICE && VOICE.recognition){
+      VOICE.recognition.onresult = (e) => {
+        const t = e.results[0][0].transcript.toLowerCase();
+        if(/login as|sign in as/.test(t)){
+          const name = t.replace(/.*(login as|sign in as)\s*/,'').trim() || 'user';
+          speak(`Hello ${name}. You are logged in. Opening dashboard.`, ()=> location.href='index.html');
+        } else {
+          speak("To login say login as followed by your name.");
+        }
+      };
+    }
+  </script>
+</body>
+</html>

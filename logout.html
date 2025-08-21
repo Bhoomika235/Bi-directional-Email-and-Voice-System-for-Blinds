@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Logout — VoiceMail</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">VoiceMail</div>
+        <nav class="nav">
+          <button class="btn" onclick="location.href='index.html'">Home</button>
+        </nav>
+      </aside>
+
+      <main class="main" tabindex="0">
+        <div class="header">
+          <div class="h1">Logout</div>
+        </div>
+
+        <section class="card">
+          <div class="large-text">You have been logged out.</div>
+          <div style="margin-top:12px">
+            <button class="btn" onclick="location.href='login.html'">Login again</button>
+            <button class="btn" onclick="location.href='index.html'">Return to Home</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script> speak("You are logged out. Say login to sign in again."); </script>
+</body>
+</html>
